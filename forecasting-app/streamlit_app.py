@@ -27,7 +27,7 @@ fit the ``Product`` parameters from it.
 
 from pathlib import Path
 
-from utils import model, ui
+from utils import gate, model, ui
 
 import streamlit as st
 
@@ -57,9 +57,16 @@ page = st.navigation(
             title="Scenarios",
             icon=":material/compare_arrows:",
         ),
+        st.Page(
+            "app_pages/scenarios_comparison.py",
+            title="Scenarios Comparison",
+            icon=":material/grid_view:",
+        ),
     ],
-    position="top",
+    position="top" if st.session_state.get("signed_in") else "hidden",
 )
+# After st.navigation, so a link to one page still opens it after signing in.
+gate.require_password()
 
 # The entrypoint draws the title, the product toolbar, and the levers, so every
 # page shares them. Each lever is bound to the URL.
@@ -165,7 +172,7 @@ with st.sidebar:
 
 levers = ui.current_levers()
 summary.caption(
-    f"{item.description} · {levers.describe()} · 26 weeks from {model.AS_OF:%b %-d, %Y}"
+    f"{item.description} · {levers.describe()} · 26 weeks from {model.AS_OF:%b} {model.AS_OF.day}, {model.AS_OF.year}"
 )
 if save:
     ui.save_scenario_dialog(levers)

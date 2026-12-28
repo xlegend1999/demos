@@ -168,7 +168,7 @@ def forecast_weeks() -> pd.DatetimeIndex:
     return pd.date_range(AS_OF, periods=HORIZON, freq="7D")
 
 
-WEEK_LABELS = [week.strftime("%b %-d") for week in forecast_weeks()]
+WEEK_LABELS = [f"{week:%b} {week.day}" for week in forecast_weeks()]
 
 
 def plan_for(levers: Levers) -> Levers:
